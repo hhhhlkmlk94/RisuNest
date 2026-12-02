@@ -106,6 +106,12 @@ jobs:
           pnpm check:plugin-dts
           pnpm test
           pnpm check:production-bundle
+
+      - name: Prepare compatibility test references
+        uses: ./.github/actions/test-references
+
+      - name: Run Node and Rust protocol tests
+        run: |
           pnpm test:node
           pnpm test:protocol
 
