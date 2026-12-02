@@ -115,7 +115,7 @@ jobs:
           pnpm test:node
           pnpm test:protocol
 
-      - name: Verify committed Android shell and run Android unit tests
+      - name: Verify committed Android shell and prepare Gradle
         shell: bash
         run: |
           set -euo pipefail
@@ -129,10 +129,6 @@ jobs:
           for path in "${required[@]}"; do test -f "$path"; done
           chmod +x src-tauri/gen/android/gradlew
           bash scripts/retry-command.sh bash src-tauri/gen/android/gradlew --version
-          cd src-tauri/gen/android
-          ./gradlew :app:testArmDebugUnitTest --no-daemon
-          ./gradlew :app:testLowMemorySafCopy --no-daemon
-          ./gradlew :tauri-plugin-barcode-scanner:testDebugUnitTest --no-daemon
 
       - name: Read app metadata
         id: meta
@@ -167,6 +163,13 @@ jobs:
         if: always()
         shell: bash
         run: rm -f "$RUNNER_TEMP/risunest-release.jks" src-tauri/gen/android/keystore.properties
+
+      - name: Run Android Kotlin unit tests
+        working-directory: src-tauri/gen/android
+        run: |
+          ./gradlew :app:testArmDebugUnitTest --no-daemon
+          ./gradlew :app:testLowMemorySafCopy --no-daemon
+          ./gradlew :tauri-plugin-barcode-scanner:testDebugUnitTest --no-daemon
 
       - name: Verify APK signature, alignment, and arm64-v8a packaging
         id: apk
