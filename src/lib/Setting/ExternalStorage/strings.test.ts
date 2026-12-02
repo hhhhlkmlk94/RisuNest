@@ -125,8 +125,9 @@ describe('externalErrorMessage', () => {
         expect(externalErrorMessage(strings, { kind: 'invented' })).toBe(strings.errorGeneric)
     })
 
-    it('keeps both languages complete for every kind it maps', () => {
+    it('keeps all languages complete for every kind it maps', () => {
         const korean = externalStorageStrings('ko')
+        const chinese = externalStorageStrings('cn')
         const kinds = [
             'unauthorized', 'reauthRequired', 'notFound', 'preconditionFailed',
             'rateLimited', 'dailyQuotaExhausted', 'storageFull', 'fileTooLarge',
@@ -140,6 +141,8 @@ describe('externalErrorMessage', () => {
         for (const kind of kinds) {
             expect(externalErrorMessage(korean, { kind })).not.toBe(korean.errorGeneric)
             expect(externalErrorMessage(korean, { kind })).not.toBe(externalErrorMessage(strings, { kind }))
+            expect(externalErrorMessage(chinese, { kind })).not.toBe(chinese.errorGeneric)
+            expect(externalErrorMessage(chinese, { kind })).not.toBe(externalErrorMessage(strings, { kind }))
         }
     })
 

@@ -21,6 +21,9 @@
         en: [
             { speaker: "Iris", text: "Hello there. I've been waiting for you.", tip: "Iris can access various data through the RisuNest system. It uses ax model defined in config." },
         ],
+        cn: [
+            { speaker: "Iris", text: "你好，我一直在等你。", tip: "Iris 可以通过 RisuNest 系统访问各种数据，并使用设置中配置的辅助模型。" },
+        ],
         ko: [
             { speaker: "Iris", text: "안녕하세요. 아이리스라고 합니다~.", tip: "아이리스는 보조 모델을 사용하며, RisuNest의 전반적인 데이터에 접근할 수 있습니다." },
         ],
@@ -32,6 +35,9 @@
     const unsupportedModelDialogue: Record<string, DialogueLine[]> = {
         en: [
             { speaker: "Iris", text: "It seems your current model doesn't support me responding... Please switch to a compatible model, like GPT, Claude, or Gemini which are not plugins." },
+        ],
+        cn: [
+            { speaker: "Iris", text: "看起来您当前的模型不支持我进行回复……请切换为兼容的模型，例如非插件形式的 GPT、Claude 或 Gemini。", },
         ],
         ko: [
             { speaker: "Iris", text: "현재 모델이 제가 응답하는걸 지원하지 않는 것 같아요. 플러그인이 아닌 GPT, Claude, Gemini 모델로 전환해주세요." },

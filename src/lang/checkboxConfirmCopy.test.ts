@@ -2,11 +2,12 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { externalStorageStrings } from '../lib/Setting/ExternalStorage/strings'
+import { languageChinese } from './cn'
 import { languageEnglish } from './en'
 import { languageKorean } from './ko'
 
 function asksAgain(text: string): boolean {
-    return text.includes('?') || ['No를', '정말', 'Really'].some((question) => text.includes(question))
+    return text.includes('?') || text.includes('？') || ['No를', '정말', 'Really'].some((question) => text.includes(question))
 }
 
 function sourceFiles(directory: string): string[] {
@@ -29,12 +30,12 @@ function checkboxDescriptions() {
     const sites: { site: string; texts: string[] }[] = []
     for (const file of sourceFiles('src')) {
         const source = readFileSync(file, 'utf8')
-        const aliases = new Map<string, (locale: 'ko' | 'en') => unknown>([
-            ['language', (locale) => locale === 'ko' ? languageKorean : languageEnglish],
+        const aliases = new Map<string, (locale: 'ko' | 'en' | 'cn') => unknown>([
+            ['language', (locale) => locale === 'ko' ? languageKorean : locale === 'cn' ? languageChinese : languageEnglish],
         ])
         for (const match of source.matchAll(/const (\w+) = language((?:\.\w+)+)/g)) {
             const path = match[2].slice(1).split('.')
-            aliases.set(match[1], (locale) => resolvePath(locale === 'ko' ? languageKorean : languageEnglish, path))
+            aliases.set(match[1], (locale) => resolvePath(locale === 'ko' ? languageKorean : locale === 'cn' ? languageChinese : languageEnglish, path))
         }
         for (const match of source.matchAll(/const (\w+) = \$derived\(externalStorageStrings\(/g)) {
             aliases.set(match[1], (locale) => externalStorageStrings(locale))
@@ -53,7 +54,7 @@ function checkboxDescriptions() {
             for (const reference of expression.matchAll(/\b(\w+)((?:\.\w+)+)/g)) {
                 const root = aliases.get(reference[1])
                 if (!root) continue
-                for (const locale of ['ko', 'en'] as const) {
+                for (const locale of ['ko', 'en', 'cn'] as const) {
                     const text = resolvePath(root(locale), reference[2].slice(1).split('.'))
                     if (typeof text === 'string') texts.push(text)
                 }

@@ -109,7 +109,7 @@ describe('settings by key', { timeout: 60_000 }, () => {
             options: [{ value: 'low', label: 'Low' }, { value: 'high', label: 'High' }],
         })
         // The language list holds languages only, not the entry that exports a translation file.
-        expect(item('language')?.options?.map((option) => option.value)).toEqual(['en', 'ko'])
+        expect(item('language')?.options?.map((option) => option.value)).toEqual(['cn', 'en', 'ko'])
         expect(item('risunestInlayFormat')?.options).toEqual([
             { value: 'webp', label: lang.language.risuNest.inlay.formatWebp },
             { value: 'png', label: lang.language.risuNest.inlay.formatPng },
