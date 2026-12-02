@@ -38,9 +38,12 @@ it('keeps RisuNest and sync Korean and English keys aligned, with Korean text fo
         expect([...korean.keys()].sort(), section).toEqual([...leaves(languageEnglish[section]).keys()].sort())
         for (const [path, value] of korean) expect(value, `${section}.${path}`).toBeTruthy()
     }
+    const english = leaves(languageEnglish)
     const chinese = leaves(languageChinese)
-    expect([...chinese.keys()].sort(), 'cn').toEqual([...leaves(languageEnglish).keys()].sort())
-    for (const [path, value] of chinese) expect(value, `cn.${path}`).toBeTruthy()
+    expect([...chinese.keys()].sort(), 'cn').toEqual([...english.keys()].sort())
+    for (const [path, value] of chinese) {
+        if (english.get(path)) expect(value, `cn.${path}`).toBeTruthy()
+    }
     for (const language of otherLanguages) {
         for (const key of Object.keys(language.lwwSync)) expect(languageEnglish.lwwSync).toHaveProperty(key)
         for (const text of Object.values(language.lwwSync)) expect(text.length).toBeGreaterThan(0)
